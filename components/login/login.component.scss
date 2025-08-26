@@ -1,0 +1,286 @@
+
+@font-face {
+    font-family: Roboto;
+    src: url(/assets/fonts/Roboto-Regular.ttf);
+  }
+  @font-face {
+    font-family: Roboto-Light;
+    src: url(/assets/fonts/Roboto-Light.ttf);
+  }
+  @font-face {
+    font-family: Roboto-Bold;
+    src: url(/assets/fonts/Roboto-Bold.ttf);
+  }
+
+
+#login-container{
+    height: 170px;
+    background-color: rgb(255, 105, 0);
+}
+#bg-container{    
+    background: url(/assets/images/header_image.png);
+    background-position: center;
+    height: 170px;
+    -webkit-background-size: cover;
+    -moz-background-size: cover;
+    -o-background-size: cover;
+    background-size: cover;
+    background-repeat: no-repeat; 
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+::ng-deep .mat-card-content>:first-child, .mat-card>:first-child {
+    margin-top: -6px !important;
+}
+
+.mat-title{
+    color: #ffffff;
+    margin: 0px;
+    font-size: 14px;
+    font-family: Roboto;
+    font-weight: 700;
+}
+::ng-deep .mat-form-field-infix {
+    display: block;
+    position: relative;
+    flex: auto;
+    min-width: 0;
+    width: 17em !important;
+}
+.mat-card {
+    background: transparent !important; 
+    color: #ffffff;
+}
+.mat-card:not([class*=mat-elevation-z]) {
+   box-shadow: none !important;
+}
+::ng-deep .mat-focused .mat-form-field-label {
+    /*change color of label*/
+    color: #ffffff !important;
+}
+
+::ng-deep.mat-form-field-underline {
+    /*change color of underline*/
+    background-color: #ffffff !important;
+} 
+
+::ng-deep.mat-form-field-ripple {
+    /*change color of underline when focused*/
+    background-color: #ffffff !important;;
+}
+ .error-msg{
+  color: white !important;
+  font-family: Roboto;
+  font-size: 12px;
+  padding: 0px;
+  margin: 0px;
+ }
+ .mat-error {
+  color: white !important;
+  font-size: 11px;
+}
+.fedex-button-orange {
+    font-size: 14px;
+    color: #fff !important;
+    background-color: #555555!important;
+    border-radius: 0;
+    text-decoration: none;
+    border: solid 2px #555555;
+    margin-left: 40px;
+    padding: 0px 40px;
+    font-family: Roboto-bold;
+    border-radius: 5px;
+}
+.mat-button-focus-overlay, .mat-button-ripple.mat-ripple {
+    background-color: #4d148c;
+}
+.mat-raised-button[disabled][disabled] {
+  background-color: #b7b7b7 !important;
+  color: #848484;
+}
+.mat-raised-button:not([class*=mat-elevation-z]) {
+  box-shadow: 0 3px 1px 0px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0,0,0,.14), 0 1px 5px 0 rgba(0,0,0,.12) !important;
+}
+.example-card{
+    margin: 0px 0px 0px 9em;
+}
+.fedex-button-login {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.11px;
+    line-height: 12px;
+    padding: 10px 35px;
+    border: 0;
+    float: right;
+    margin: 0px 0px 0px 43px !important;
+  }
+::ng-deep .example-full-width .mat-form-field-appearance-legacy .mat-form-field-infix {      
+    height: 30px !important;
+    line-height: 12px !important;
+    text-align: center;
+    color: #ffffff !important;
+   
+}
+.mat-input-placeholder {
+    font-size: 14px !important;
+    text-align: center !important;
+    font-family: Roboto-Light !important;
+    color: #ffffff !important;
+}
+.mat-icon {
+  background-repeat: no-repeat;
+  display: inline-block;
+  fill: currentColor;
+  height: 24px;
+  width: 24px;
+  color: black !important;
+}
+.cdk-text-field-autofill-monitored:not(:-webkit-autofill) {   
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+.matinput .mat-input-placeholder {
+    color: #ffffff !important;
+}
+.mat-form-field-invalid .mat-input-element{
+    color:#ffffff !important;
+}
+
+// login page
+.login-page .mat-form-field.mat-form-field-invalid .mat-form-field-label {
+  color: #ffffff !important;
+}
+.login-page .mat-form-field-appearance-legacy .mat-form-field-label {
+transform: perspective(100px);
+color: #ffffff !important;
+font-size: 14px;
+font-family: Roboto-Light;
+background-color: transparent !important;
+}
+
+
+
+
+
+
+
+
+
+
+/*slider*/
+.carousel-indicators li {
+  box-sizing: content-box;
+  flex: 0 1 auto;
+  width: 3px !important;
+  height: 3px;
+  margin-right: 3px;
+  margin-left: 3px;
+  text-indent: -999px;
+  cursor: pointer;
+  background-color: #fff;
+  background-clip: padding-box;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  opacity: .5;
+  transition: opacity .6s ease;
+  border-radius: 15px !important;
+  }
+#slider-container {
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+#slider-container .carousel-inner {
+  position: relative;
+  width: 90% !important;
+  overflow: hidden;
+  margin:0 auto !important;
+}
+#slider-container .item>img{
+  display: block;
+  width: 94% !important;
+  margin:0 auto !important;
+}
+
+#slider-container .carousel-inner {
+  position: relative;
+  width: 90% !important;
+  overflow: hidden;
+  margin:0 auto !important;
+}
+#slider-container .item>img{
+  display: block;
+  width: 94% !important;
+  margin:0 auto !important;
+}
+#slider-container .carousel-control.carousel-control-next-icon{
+  display: inline-block;
+  width: 50px !important;
+  height: 50px !important;
+  background: no-repeat 50%/100% 100%;
+  background-color: #ff8e3a;
+  color: red;
+  left: 45px;
+  margin-left: 120px !important;
+}
+.carousel-control-prev-icon {
+  display: inline-block;
+  width: 50px !important;
+  height: 50px !important;
+  background: no-repeat 50%/100% 100%;
+  background-color: #ff8e3a;
+  color: red;
+  left: -37px;
+  margin-right: 120px !important;
+}
+.carousel-control-next-icon{
+  display: inline-block;
+  width: 50px !important;
+  height: 50px !important;
+  background: no-repeat 50%/100% 100%;
+  background-color: #ff8e3a;
+  left: 45px;
+  margin-left: 120px !important;
+}
+ .carousel-control.carousel-control-prev-icon {
+  display: inline-block;
+  width: 50px !important;
+  height: 50px !important;
+  background: no-repeat 50%/100% 100%;
+  background-color: #ff8e3a;
+  color: red;
+  left: 45px;
+  margin-right: 120px !important;
+}
+
+
+
+
+
+
+
+
+/* Extra small devices (phones, 600px and down) */
+@media only screen and (max-width: 600px) {
+}
+ 
+
+/* Small devices (portrait tablets and large phones, 600px and up) */
+@media only screen and (min-width: 600px) {
+  
+} 
+
+/* Medium devices (landscape tablets, 768px and up) */
+@media only screen and (min-width: 768px) {
+  
+} 
+
+/* Large devices (laptops/desktops, 992px and up) */
+@media only screen and (min-width: 992px) {
+  
+} 
+
+/* Extra large devices (large laptops and desktops, 1200px and up) */
+@media only screen and (min-width: 1200px) {
+  
+}

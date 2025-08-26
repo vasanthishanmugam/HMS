@@ -1,0 +1,87 @@
+<div id="login-container" class="container-fluid content">
+    <div class="row">          
+      <div id="bg-container" class="col-md-5"> 
+      </div>
+      <div id="auth-container" class="col-md-7">     
+  
+        <mat-card class="example-card login-page">
+          <div class="mat-title">
+              请登录
+          </div>
+          <span class="error-msg" *ngIf = "this.errorMsg">Sorry! No Account Found</span>
+  
+          <mat-card-content>
+            <form class="login-form" [formGroup]="loginForm" novalidate>
+              <table class="example-full-width" cellspacing="0">
+                <tr>
+                  <td>
+                    <mat-icon>person</mat-icon>
+                    <mat-form-field class="example-full-width">
+                       <input matInput  placeholder="联邦员工号码" formControlName="username" id="username">
+                       <!-- <input matInput  placeholder="Fedex ID" formControlName="username" id="username"> -->
+  
+                     <mat-error *ngIf="hasError('username', 'required')">Username is required</mat-error> 
+                    </mat-form-field>
+                  </td>
+              
+                </tr>
+                <tr>
+                    <td>
+                        <mat-icon>lock</mat-icon>
+                      <mat-form-field class="example-full-width">
+                          <input  id="pass-word" matInput type="password"  placeholder="密码" formControlName="password" id="password"  [type]="hide ? 'password' : 'text'">
+                          <mat-icon matSuffix (click)="hide = !hide">{{hide ? 'visibility' : 'visibility_off'}}</mat-icon>
+                        <input matInput type="password" formControlName="password" id="password" >
+                          <mat-error *ngIf="hasError('password', 'required')">Password is required</mat-error>
+                      </mat-form-field>
+                      
+                      </td>
+                      <td>
+                        <button class="fedex-button-login fedex-button-orange" id="login-button" mat-raised-button [disabled]="!loginForm.valid" (click)="createLogin()">登录 </button>
+    
+                      </td>
+                </tr>
+               </table>      
+            </form>
+          </mat-card-content>
+         
+        </mat-card>
+      </div>
+    </div>
+  </div> 
+  
+  <div id="slider-container">
+      <body>
+   
+  
+          <carousel>
+              <slide>
+                <img src="assets/images/Slider 1_img_023_K2.JPG" alt="first slide" style="display: block; width: 90%; margin:0 auto;    height: 40em;">
+               
+              </slide>
+              <slide>
+                <img src="assets/images/image_translate_chinese.png" alt="second slide" style="display: block; width: 90%; margin:0 auto;    height: 40em;">
+                
+              </slide>
+              <slide>
+                <img src="assets/images/image_cons_chinese.png" alt="third slide" style="display: block; width: 90%; margin:0 auto;    height: 40em;">
+               
+              </slide>
+            </carousel>
+      
+        </body>
+     
+  </div>
+  
+  
+  
+  
+  
+  
+  <app-footer></app-footer>
+   <!-- <mat-hint align="end">Not more then 60 characters long.</mat-hint> -->
+                        <!-- <mat-error *ngIf="hasError('username', 'required')">Username is required</mat-error> -->
+                        <!-- <mat-error>Sorry! No Account Found</mat-error> -->
+                                                <!-- <mat-hint align="end">Not more then 60 characters long.</mat-hint> -->	
+            <!-- <mat-spinner [style.display]="showSpinner ? 'block' : 'none'"></mat-spinner> -->
+  

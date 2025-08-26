@@ -1,0 +1,468 @@
+<!-- <div class="flex-grid-thirds">
+  <div class="col">dsdsd</div>
+  <div class="col">sdsdds</div>
+  <div class="col">dssd</div>
+</div> -->
+
+
+
+<body>
+    <div id="maincontainer">
+        <form class="global-Filter" [formGroup]="gFForm" novalidate>
+      <div id="collapseEvent">
+      <div class="flex-grid-thirds profile-block">
+        <div class="col user-name" id="user-profile">     
+            <img id="profile-icon" src="/assets/images/icon_user_inside.png" />         
+           <span> {{username}}</span>
+           
+        </div>
+        <div class="col log-out" id="log-off">
+            <img id="profile-icon" src="/assets/images/icon_logoff.png" />  
+             <span><a class="logoff" [routerLink]="['/login']"> 退出登录 </a></span>
+  
+        </div>
+      </div> 
+      <div class="flex-grid-thirds title-block">
+          <div class="col title-gf">              
+              <h5>请选择模块 </h5>
+          </div>
+         
+        </div> 
+       
+
+        <div class="flex-grid-thirds actions-block">
+              <div class="col calender">                      
+              <mat-datepicker #picker></mat-datepicker>
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>              
+              <input id="calender" name="start_time" class="date-input" formControlName="date" matInput [matDatepicker]="picker" [(ngModel)]="selectedDate.start_time"  placeholder = "SELECT DATE"  readonly>
+           
+                  </div>
+                <div class="col radio-btns">
+                    <img id="air-craft" src="/assets/images/icon_airfreight.png" />
+                    <div class="md-radio md-radio-inline">
+                        <input id="3" type="radio" formControlName="ediTYpe" value = "KIAC_INCOMING"  name="ediTYpe">
+                        <label for="3">空运重货  </label>
+                      </div>
+                      <div class="md-radio md-radio-inline">
+                        <input id="4" type="radio" formControlName="ediTYpe" value = "CTV_OUTGOING" name="ediTYpe">
+                        <label for="4"> 港车翻译  </label>
+                      </div>
+                      <div class="md-radio md-radio-inline lst-btn">
+                        <input id="5" type="radio" formControlName="ediTYpe" value = "CANIP_INCOMING"  name="ediTYpe">
+                        <label for="5" style="padding: 0px 0px;">华南进场 口货物  </label>
+                      </div> 
+                        
+                </div>
+                <!-- <div class="col">
+                  
+                </div> -->
+                <div class="col language">
+                    <img id="lan-input" src="/assets/images/icon_language.png" />
+                    <input class="language-input" value="华语" disabled>   
+                </div>
+           
+          </div> 
+    </div>
+
+    <mat-expansion-panel class="a"  expanded='true' hideToggle="true" id="circle" (click)="click(gFForm.value)">
+      <mat-expansion-panel-header style="height: 48px;" [ngClass]="tickets-container-header" (click)="onSubmit(gFForm.value)">
+        <mat-panel-title >
+            <mat-icon style="height: 48px;"  id="collapse-icon">{{icon  ? 'keyboard_arrow_down' : 'keyboard_arrow_up' }}</mat-icon>
+     
+        </mat-panel-title>
+
+      </mat-expansion-panel-header>
+    </mat-expansion-panel>
+      <!-- <div class="a" (click)="onSubmit(gFForm.value)">
+        <span (click)="fnCollapse(gFForm.value)" id="circle">
+          <mat-icon id="arrowdown">keyboard_arrow_down</mat-icon>
+          <mat-icon>{{icon  ? 'keyboard_arrow_down' : 'keyboard_arrow_up' }}</mat-icon>
+        </span>
+      </div> -->
+     
+    </form>
+
+  <mat-spinner  class="spinner" [diameter]="40" [style.display]="progressBar ? 'block' : 'none'"></mat-spinner>
+   <mat-error class="server-error" >{{error}}</mat-error> 
+   <mat-error class="server-success" >{{success}}</mat-error> 
+  
+  <div class="flex-grid-thirds"  *ngIf="showglobalSlider">
+    <div class="col">  
+      <div id="slider-container">
+        <body>         
+            <carousel [interval]="myInterval" [(activeSlide)]="activeSlideIndex">
+                <slide>
+                  <img src="/assets/images/Slider 1_img_023_K2.JPG" alt="first slide" style="display: block; width: 95%; margin:0 auto;height: 38em;">
+                 
+                </slide>
+                <slide>
+                  <img src="/assets/images/image_translate_chinese.png" alt="second slide" style="display: block; width: 95%; margin:0 auto;height: 38em;">
+                  
+                </slide>
+                <slide>
+                  <img src="/assets/images/image_cons_chinese.png" alt="third slide" style="display: block; width: 95%; margin:0 auto;height: 38em;">
+                 
+                </slide>
+              </carousel>
+          </body>
+       
+    </div>
+  </div>
+   
+  </div>
+    
+  <div class="flex-grid-thirds" id="slider-arrow" *ngIf="showK2">
+      <div class="col">  
+        <body id="k2-module-block">
+          <carousel [interval]="myInterval1" [(activeSlide)]="activeSlideIndex" >
+            <!-- K2 MODULE -->
+              <slide id="module-container">
+                <div class="flex-grid-slider">
+                <form class="login-form" [formGroup]="k2Form" novalidate>
+                <div class="flex-grid-thirds k2-title-block">                
+                    <div class="col k2-module">
+                      <h4>请选择更多的条件获取信息:</h4>
+                    </div>    
+                </div>
+                <div class="flex-grid-thirds k2-options-block">                
+                    <div class="col k2-module">
+                        <img id="global-img" src="/assets/images/icon_inbound_outbound.png" />
+                        
+                       <div class="md-radio md-radio-inline" style="margin: 22px 0px 0px -29px;"> 
+                        <input id="inbound" type="radio"   formControlName="option" value = "inbound"  name="option" (change)="k2EventClick()" checked>
+                        <label for="inbound" >进港</label>
+                      </div>
+                      <div class="md-radio md-radio-inline" style="margin: 0px 0px 0px -37px;">
+                        <input id="outbound" type="radio" formControlName="option"  value = "outbound" name ="option" (change)="k2EventClick()">
+                        <label for="outbound">出港</label>
+                      </div>
+                        <div class="k2-module" id ="awb-nummber-block">
+
+                      <img id="document-img" src="/assets/images/icon_awb_no.png" />
+                        <mat-form-field id="awb-number">
+                            <input matInput placeholder="请输入最多30个运单号码进行查询" id="awbNumber" (change)="awbClick()" #input2 [(ngModel)]='uptAwbNumbers' formControlName ="awbnumber"
+                            (ngModelChange)="dataChanged($event)" minlength="8" maxlength="9" [disabled]= 'isDisabled'>
+                          </mat-form-field> 
+                          </div>
+                    </div>                      
+                </div>
+
+                
+                <div class="flex-grid-thirds k2-action-block">                
+                    <div class="col k2-module">                     
+                            <img id="flight-img" src="/assets/images/icon_flight_no.png" />
+                            <mat-form-field >
+                               <input matInput formControlName ="flightnumber" placeholder = "航班号码" 
+                                  aria-label = "Number"                                   
+                                  [matAutocomplete] = "auto">
+                               <mat-autocomplete #auto = "matAutocomplete">
+                                  <mat-option *ngFor = "let flightNumber of flightNumbers" [value] = "flightNumber">
+                                     {{flightNumber}}
+                                  </mat-option>
+                               </mat-autocomplete>
+                               <mat-error>{{errorDate}}</mat-error>
+                            </mat-form-field>
+                            <!-- <span class="valid-error" *ngIf="!flightNumbers.length" >Select Valid date</span>  -->
+    
+                    </div>   
+                    <div class="col k2-actions">
+                        <button class="resetcls" id="submit-button" mat-raised-button [disabled]="!k2Form.valid" (click)="k2Reset()">重置</button>
+                        <button class="submitCls" id="submit-button" mat-raised-button [disabled]="!k2Form.valid" (click)="k2Submit()">确认 </button>
+                    </div> 
+                
+                </div>
+              </form>
+                <hr>
+            <div class="flex-grid-thirds k2-table-container">
+            <div class="col k2-023" *ngIf="sliderImgK2023">
+                <img src="/assets/images/Slider 1_img_023_K2.JPG" alt="first slide" style="display: block; width: 100%; margin:0 auto">
+            </div>
+            <div class="col" id="k2-table-container" *ngIf="sliderK2Table">
+              <div class="flex-grid-third-table">
+                  <div class="col tble-elements">
+               
+                        <table class="table table-bordered table-responsive-md table-striped text-center" cellspacing="" cellpadding="10">
+                            <tr id="header-section">
+                              <th class="text-center">运单号 </th>
+                              <th class="text-center" style="width: 26em">英文描述 </th>
+                              <th class="text-center" style="width: 10em">海关价值</th>
+                              <th class="text-center"> 件数</th>
+                              <th class="text-center">重量 </th>
+                            </tr>
+                            <tr *ngFor="let k2Res of tableResp; let id = index" id="result-clm">
+                              <td>
+                                <span>{{k2Res.awbNumber}}</span>
+                              </td>
+                              <td style="width: 26em"> 
+                                <span contenteditable="true" (keyup)="changeValue('description', $event)" (blur)="updateList('description', $event)">{{k2Res.description}}</span>
+                              </td>
+                              <td style="width: 10em">
+                                <span>{{k2Res.customsValue}}</span>
+                              </td>
+                              <td>
+                                <span>{{k2Res.pieces}}</span>
+                              </td>
+                        
+                              <td>
+                                  <span>{{k2Res.weight}}</span>
+                              </td>                              
+                            </tr>                            
+                          </table>
+                          <mat-error style="margin: 0px 0px 0px 30em;">{{errorMsg}}</mat-error> 
+                  </div>
+
+              </div>
+
+
+              <div class="flex-grid-thirds" id="action-buttons-block">
+              <div class="cols">  <button class="saveCls" id="submit-button" mat-raised-button  (click)="prev()" disabled>前一页 </button></div>
+              <div class="cols">  <button class="saveCls" id="submit-button" mat-raised-button [disabled]="!tableResp" (click)="save(tableResp)">保存 </button></div>
+                <div class="cols">  <button class="saveCls" id="submit-button" mat-raised-button [disabled]="!tableResp"style="padding: 0px 26px;" (click)="save(tableResp)">全部保存 </button></div>
+                <div class="cols">  <button class="saveCls" id="submit-button" mat-raised-button   style="padding: 0px 25px;" (click)="next()" disabled>后一页 </button></div>
+
+        </div>
+
+             
+            </div>
+            </div>
+                
+                
+          
+          </div>           
+          </slide>
+          <!-- CHINESE TRANSLATION MODULE -->
+               <slide id="module-container">
+                <div class="flex-grid-slider">
+                <form class="login-form" [formGroup]="ctForm" novalidate>
+                <div class="flex-grid-thirds k2-title-block">                
+                    <div class="col k2-module">
+                      <h4>请选择更多的条件获取信息:</h4>
+                    </div>    
+                </div>
+                <div class="flex-grid-thirds k2-options-block">                
+                    <div class="col k2-module">
+                        <img id="global-img" src="/assets/images/icon_inbound_outbound.png" />
+                       
+                       <div class="md-radio md-radio-inline" style="margin: 22px 0px 0px -29px;"> 
+                        <input id="inbound1" type="radio"   formControlName="option1" value = "inbound1"  name="option1" (change)="ctEventClick()">
+                        <label for="inbound1" >进港</label>
+                      </div>
+                      <div class="md-radio md-radio-inline" style="margin: 0px 0px 0px -37px;">
+                        <input id="outbound1" type="radio" formControlName="option1"  value = "outbound1" name ="option1" (change)="ctEventClick()">
+                        <label for="outbound1">出港</label>
+                      </div>
+                        <div class="k2-module" id ="awb-nummber-block" style="margin: -60px 0px 0px 17em;">
+
+                     <img id="flight-img" src="/assets/images/icon_flight_no.png" />
+                            <mat-form-field >
+                               <input matInput formControlName ="flightnumber1"
+                                  placeholder = "FX678" 
+                                  aria-label = "Number"                                   
+                                  [matAutocomplete] = "auto">
+                               <mat-autocomplete #auto = "matAutocomplete">
+                                  <mat-option *ngFor = "let flightNumber of flightNumbers" [value] = "flightNumber">
+                                     {{flightNumber}}
+                                  </mat-option>
+                               </mat-autocomplete>
+                               <mat-error>{{errorDate}}</mat-error>
+                            </mat-form-field>
+                          </div>
+                    </div>    
+                
+                </div>
+
+                
+                <div class="flex-grid-thirds k2-action-block">                
+                    <div class="col k2-module">                    
+                          
+                    </div>   
+                    <div class="col k2-actions">
+                        <button class="resetcls" id="submit-button" mat-raised-button [disabled]="!ctForm.valid" (click)="ctReset()">重置</button>
+                        <button class="submitCls" id="submit-button" mat-raised-button [disabled]="!ctForm.valid" (click)="ctSubmit()">确认 </button>
+                    </div> 
+                
+                </div>
+              </form>
+                <hr>
+            <div class="flex-grid-thirds k2-table-container">
+            <div class="col k2-023" *ngIf="sliderImgK2023">
+                <img src="/assets/images/Slider 1_img_023_K2.JPG" alt="first slide" style="display: block; width: 100%; margin:0 auto">
+            </div>
+            <div class="col" id="k2-table-container" *ngIf="sliderK2Table">
+              <div class="flex-grid-third-table">
+                  <div class="col tble-elements">
+               
+                        <table class="table table-bordered table-responsive-md table-striped text-center" cellspacing="" cellpadding="10">
+                            <tr id="header-section">
+                              <th class="text-center">卡车号 </th>
+                              <th class="text-center" style="width: 15em">运单号 </th>
+                              <th class="text-center" style="width: 13em">英文描述 </th>
+                              <th class="text-center"> 中文描述 </th>
+                              <th class="text-center">件数  </th>
+                              <th class="text-center"> 重量 (KG)</th>
+                           
+                            </tr>
+                            <tr *ngFor="let ctRes of ctTableResp; let id = index" id="result-clm">
+                              <td>
+                                <span>{{ctRes.shipOid}}</span>
+                              </td>                             
+                              <td style="width: 13em">
+                                <span>{{ctRes.awbNumber}}</span>
+                                
+                              </td>
+                              <td style="width: 15em"> 
+                                <span contenteditable="true" (keyup)="ctChangeValue('description', $event)" (blur)="ctUpdateList('description', $event)">{{ctRes.description}}</span>
+                              </td>
+                              <td>
+                                <span>{{ctRes.pieces}}</span>
+                              </td>
+                        
+                              <td>
+                                  <span>{{ctRes.weight}}</span>
+                              </td>      
+                              <td>
+                                <span>{{ctRes.origin}}</span>
+                            </td>   
+                                                   
+                            </tr>                            
+                          </table>
+                          <mat-error style="margin: 0px 0px 0px 30em;">{{errorMsg1}}</mat-error> 
+                  </div>
+
+              </div>
+
+
+              <div class="flex-grid-thirds" id="action-buttons-block">
+              <div class="cols">  <button class="saveCls" id="submit-button" mat-raised-button  (click)="prev()" disabled>前一页 </button></div>
+              <div class="cols">  <button class="saveCls" id="submit-button" mat-raised-button  [disabled]="!ctTableResp"  (click)="ctSave(ctTableResp)">保存 </button></div>
+                <div class="cols">  <button class="saveCls" id="submit-button" mat-raised-button   [disabled]="!ctTableResp"style="padding: 0px 26px;" (click)="ctSave(ctTableResp)">全部保存 </button></div>
+                <div class="cols">  <button class="saveCls" id="submit-button" mat-raised-button   style="padding: 0px 25px;" (click)="next()" disabled>后一页 </button></div>
+
+        </div>
+
+             
+            </div>
+            </div>
+                
+                
+          
+          </div>
+           
+                </slide>
+                <!-- CONS DOWNLOAD MODULE -->
+                <slide id="module-container">
+                  <div class="flex-grid-slider">
+                  <form class="login-form" [formGroup]="k2Form" novalidate>
+                  <div class="flex-grid-thirds k2-title-block">                
+                      <div class="col k2-module">
+                        <h4>请选择更多的条件获取信息:</h4>
+                      </div>    
+                  </div>
+                  <div class="flex-grid-thirds k2-options-block">                
+                      <div class="col k2-module">
+                          <img id="global-img" src="/assets/images/icon_inbound_outbound.png" />
+                          
+                         <div class="md-radio md-radio-inline" style="margin: 22px 0px 0px -29px;"> 
+                          <input id="inbound" type="radio"   formControlName="option2" value = "inbound"  name="option2" (change)="eventClick()">
+                          <label for="inbound" >进港</label>
+                        </div>
+                        <div class="md-radio md-radio-inline" style="margin: 0px 0px 0px -37px;">
+                          <input id="outbound" type="radio" formControlName="option2"  value = "outbound" name ="option2" (change)="eventClick()">
+                          <label for="outbound">出港</label>
+                        </div>
+                          <div class="k2-module" id ="awb-nummber-block" style="margin: -60px 0px 0px 13em;">
+                            <img id="document-img" src="/assets/images/icon_con_number.png" />
+                            <mat-form-field id="awb-number1">
+                                <input matInput placeholder="CONS NUMBER (maximum 10)" id="awbNumber" (change)="awbClick()" #input2 [(ngModel)]='uptAwbNumbers' formControlName ="awbnumber2"
+                                (ngModelChange)="dataChanged($event)" minlength="8" maxlength="9" [disabled]= 'isDisabled'>
+                              </mat-form-field> 
+                     
+                            </div>
+                      </div>    
+                  
+                  </div>
+  
+                  
+                  <div class="flex-grid-thirds k2-action-block">                
+                      <div class="col k2-module">                    
+                            
+                      </div>   
+                      <div class="col k2-actions">
+                          <button class="resetcls" id="submit-button" mat-raised-button [disabled]="!k2Form.valid" (click)="reset()">重置</button>
+                          <button class="submitCls" id="submit-button" mat-raised-button [disabled]="!k2Form.valid" (click)="submit()">确认 </button>
+                      </div> 
+                  
+                  </div>
+                </form>
+                  <hr>
+              <div class="flex-grid-thirds k2-table-container">
+              <div class="col k2-023" *ngIf="sliderImgK2023">
+                  <img src="/assets/images/Slider 1_img_023_K2.JPG" alt="first slide" style="display: block; width: 100%; margin:0 auto">
+              </div>
+              <div class="col" id="k2-table-container" *ngIf="sliderK2Table">
+                <div class="flex-grid-third-table">
+                    <div class="col tble-elements">
+                 
+                          <table class="table table-bordered table-responsive-md table-striped text-center" cellspacing="" cellpadding="10">
+                              <tr id="header-section">
+                                <th class="text-center">航班号码 </th>
+                                <th class="text-center" style="width: 27em">CONS 号码  </th>
+                                <th class="text-center" style="width: 13em">总票数 </th>
+                                <th class="text-center"> 总件数 </th>                         
+                              
+                              </tr>
+                              <tr *ngFor="let k2Res of tableResp; let id = index" id="result-clm">
+                                <td>
+                                  <span>{{k2Res.awbNumber}}</span>
+                                </td>
+                                <td style="width: 27em"> 
+                                  <span contenteditable="true" (keyup)="changeValue('description', $event)" (blur)="updateList('description', $event)">{{k2Res.description}}</span>
+                                </td>
+                                <td style="width: 13em">
+                                  <span>{{k2Res.customsValue}}</span>
+                                </td>
+                                <td>
+                                  <span>{{k2Res.pieces}}</span>
+                                </td>                
+                              </tr>                            
+                            </table>
+                            <mat-error style="margin: 0px 0px 0px 30em;">{{errorMsg}}</mat-error> 
+                    </div>
+  
+                </div>
+  
+  
+                <div class="flex-grid-thirds" id="action-buttons-block" style="margin-top: 12em;">
+                <div class="cols">  <button class="saveCls" id="submit-button" mat-raised-button  (click)="prev()" disabled>前一页 </button></div>
+                <div class="cols">  <button class="saveCls" id="submit-button" mat-raised-button  (click)="save(tableResp)">保存 </button></div>
+                  <div class="cols">  <button class="saveCls" id="submit-button" mat-raised-button style="padding: 0px 26px;" [disabled]="!tableResp"(click)="save(tableResp)">全部保存 </button></div>
+                  <div class="cols">  <button class="saveCls" id="submit-button" mat-raised-button   style="padding: 0px 25px;" [disabled]="!tableResp" (click)="next()" disabled>后一页 </button></div>
+  
+          </div>
+  
+               
+              </div>
+              </div>
+                  
+                  
+            
+            </div>
+             
+                  </slide>
+            </carousel>
+          </body>
+            
+      </div>
+
+    </div>
+  
+  
+  
+  
+    </div>
+  
+  
+  
+  
+  </body>
+  <app-footer></app-footer>
